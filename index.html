@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>インスタ × ハンドメイド マーケティングの教科書｜入門編</title>
+<style>
+  :root{
+    --ink:#2b2622;
+    --sub:#6f635b;
+    --accent:#b5654a;
+    --accent-d:#9a5138;
+    --accent-soft:#f5ece7;
+    --line:#e8ded7;
+    --paper:#ffffff;
+    --bg:#faf7f4;
+    --shadow:0 1px 2px rgba(43,38,34,.04),0 8px 30px rgba(43,38,34,.05);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;color:var(--ink);background:var(--bg);
+    font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",YuGothic,"Noto Sans JP",Meiryo,sans-serif;
+    line-height:1.9;font-size:16px;-webkit-font-smoothing:antialiased;
+    letter-spacing:.01em;
+  }
+  .mincho{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,"Noto Serif JP",serif;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px;}
+
+  /* ---- cover ---- */
+  .cover{background:var(--paper);border-bottom:1px solid var(--line);}
+  .cover-inner{max-width:760px;margin:0 auto;padding:74px 22px 60px;}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:.22em;color:var(--accent-d);
+    border:1px solid var(--accent);border-radius:100px;padding:6px 16px;margin-bottom:26px;font-weight:600;}
+  .cover h1{font-size:38px;line-height:1.45;margin:0 0 18px;font-weight:700;letter-spacing:.02em;}
+  .cover h1 .accent{color:var(--accent);}
+  .cover .lead{font-size:16.5px;color:var(--sub);margin:0 0 30px;max-width:56ch;}
+  .byline{display:flex;align-items:center;gap:14px;padding-top:24px;border-top:1px solid var(--line);}
+  .byline .who{font-size:14.5px;}
+  .byline .who b{font-weight:700;}
+  .byline .who span{color:var(--sub);font-size:13px;}
+  .credo{margin:34px 0 0;padding:22px 24px;background:var(--accent-soft);border-radius:14px;
+    font-size:16px;line-height:1.95;}
+  .credo b{color:var(--accent-d);}
+
+  /* ---- toc ---- */
+  .toc{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:26px 28px;margin:46px auto;max-width:760px;box-shadow:var(--shadow);}
+  .toc h2{font-size:13px;letter-spacing:.18em;color:var(--sub);margin:0 0 16px;font-weight:700;}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:c;}
+  .toc li{counter-increment:c;border-top:1px dashed var(--line);}
+  .toc li:first-child{border-top:none;}
+  .toc a{display:flex;gap:16px;align-items:baseline;padding:13px 4px;text-decoration:none;color:var(--ink);
+    transition:color .15s;}
+  .toc a:hover{color:var(--accent);}
+  .toc a::before{content:counter(c,decimal-leading-zero);font-family:"Hiragino Mincho ProN",serif;
+    color:var(--accent);font-size:15px;min-width:26px;font-weight:600;}
+  .toc .t{font-weight:600;font-size:15.5px;}
+  .toc .d{display:block;color:var(--sub);font-size:12.5px;font-weight:400;margin-top:2px;line-height:1.5;}
+
+  /* ---- chapter ---- */
+  .chapter{max-width:760px;margin:0 auto;padding:52px 22px 8px;}
+  .ch-head{margin-bottom:30px;padding-bottom:22px;border-bottom:2px solid var(--ink);}
+  .ch-no{font-family:"Hiragino Mincho ProN",serif;font-size:13px;letter-spacing:.2em;color:var(--accent-d);
+    display:block;margin-bottom:10px;font-weight:600;}
+  .ch-head h2{font-size:27px;line-height:1.5;margin:0;font-weight:700;letter-spacing:.02em;}
+  .chapter h3{font-size:18.5px;margin:34px 0 10px;font-weight:700;
+    padding-left:14px;border-left:4px solid var(--accent);line-height:1.5;}
+  .chapter p{margin:12px 0;}
+  .chapter strong{color:var(--accent-d);font-weight:700;}
+  .lead-p{font-size:16.5px;color:var(--sub);}
+
+  /* ---- boxes ---- */
+  .quote{margin:26px 0;padding:20px 24px 20px 26px;background:var(--paper);
+    border-left:4px solid var(--accent);border-radius:0 12px 12px 0;box-shadow:var(--shadow);}
+  .quote p{margin:0;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:17px;line-height:1.85;}
+  .quote .by{display:block;margin-top:10px;font-size:12.5px;color:var(--sub);font-family:inherit;letter-spacing:.04em;}
+
+  .frame{margin:26px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow);}
+  .frame .fh{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.12em;font-weight:600;padding:11px 20px;}
+  .frame .fb{padding:20px 22px;}
+
+  /* step flow */
+  .flow{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0;}
+  .flow .step{flex:1 1 140px;background:var(--accent-soft);border-radius:12px;padding:14px 14px;text-align:center;position:relative;}
+  .flow .step .n{font-family:"Hiragino Mincho ProN",serif;color:var(--accent);font-weight:700;font-size:14px;}
+  .flow .step .k{font-weight:700;font-size:15px;margin-top:3px;}
+  .flow .step .s{font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5;}
+
+  /* role table */
+  table{width:100%;border-collapse:collapse;margin:6px 0;font-size:14.5px;}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--accent-soft);color:var(--accent-d);font-weight:700;font-size:13px;letter-spacing:.04em;}
+  td b{color:var(--ink);}
+  tr:last-child td{border-bottom:none;}
+
+  /* stages loop */
+  .stages{counter-reset:st;margin:8px 0;}
+  .stage{counter-increment:st;display:flex;gap:14px;padding:13px 0;border-top:1px dashed var(--line);}
+  .stage:first-child{border-top:none;}
+  .stage .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;font-family:"Hiragino Mincho ProN",serif;}
+  .stage .body b{font-size:15px;}
+  .stage .body span{display:block;color:var(--sub);font-size:13.5px;margin-top:1px;}
+
+  .work{margin:26px 0;padding:20px 24px;background:#fbf6ee;border:1px solid #ece0c8;border-radius:14px;}
+  .work .wh{font-weight:700;font-size:13px;letter-spacing:.1em;color:#9a7b32;margin-bottom:10px;}
+  .work ul{margin:0;padding-left:20px;}
+  .work li{margin:7px 0;}
+
+  .divider{height:1px;background:var(--line);max-width:760px;margin:44px auto;}
+
+  /* ---- closing / CTA ---- */
+  .closing{background:var(--ink);color:#f3ede8;margin-top:56px;}
+  .closing-inner{max-width:760px;margin:0 auto;padding:56px 22px 60px;}
+  .closing .eyebrow{color:#e9b7a5;border-color:#7c5344;}
+  .closing h2{font-size:26px;margin:0 0 16px;font-weight:700;line-height:1.55;letter-spacing:.02em;}
+  .closing p{color:#cabeb6;margin:12px 0;}
+  .closing .final-credo{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:19px;color:#fff;
+    line-height:1.9;margin:24px 0;}
+  .cta{display:inline-block;margin-top:16px;background:var(--accent);color:#fff;text-decoration:none;
+    font-weight:700;padding:15px 30px;border-radius:100px;font-size:15px;letter-spacing:.03em;}
+  .cta.ghost{background:transparent;border:1px solid #7c5344;color:#e9b7a5;margin-left:10px;}
+  .rmc{margin:26px 0 8px;background:#332d29;border:1px solid #4a3f38;border-radius:16px;padding:24px 26px;}
+  .rmc-h{font-weight:700;color:#f3ede8;font-size:15.5px;margin-bottom:14px;line-height:1.6;}
+  .rmc-list{margin:0;padding:0;list-style:none;}
+  .rmc-list li{color:#d8ccc4;font-size:14.5px;padding:9px 0 9px 26px;position:relative;border-top:1px solid #443a33;line-height:1.7;}
+  .rmc-list li:first-child{border-top:none;}
+  .rmc-list li::before{content:"→";position:absolute;left:2px;color:#e9a189;font-weight:700;}
+  .rmc-list li b{color:#fff;font-weight:700;}
+  .rmc-note{color:#b7a89f!important;font-size:13.5px;margin:14px 0 0!important;}
+  .foot{max-width:760px;margin:0 auto;padding:26px 22px 60px;color:var(--sub);font-size:12.5px;text-align:center;}
+
+  @media(max-width:560px){
+    .cover h1{font-size:29px;}
+    .ch-head h2{font-size:22px;}
+    .cta.ghost{margin-left:0;margin-top:10px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<header class="cover">
+  <div class="cover-inner">
+    <span class="eyebrow">HANDMADE × INSTAGRAM ｜ 入門編</span>
+    <h1 class="mincho">インスタ×ハンドメイド<br><span class="accent">マーケティングの教科書</span></h1>
+    <p class="lead">「可愛いのに売れない」を抜け出すための、いちばん最初の一冊。<br>
+    作品づくりの手を止めずに読める、ハンドメイド販売のマーケティング入門です。</p>
+    <div class="byline">
+      <div class="who"><b>山口 花（はな）</b><br>
+      <span>ハンドメイド販売講座 Bright Up ／ オンラインサロン REBEL MUSES CRAFT 主宰</span></div>
+    </div>
+    <div class="credo">
+      可愛いだけでは売れない。努力だけでも売れない。<br>
+      <b>「勝ち方」を知った人から、結果が出る。</b><br>
+      この教科書は、その勝ち方の“地図”です。
+    </div>
+  </div>
+</header>
+
+<!-- ============ TOC ============ -->
+<nav class="toc">
+  <h2>目次 ｜ CONTENTS</h2>
+  <ol>
+    <li><a href="#c1"><span><span class="t">マーケティングは、暗記じゃなく“体験”</span><span class="d">売れるまでの4ステップ｜知る→興味→欲しい→買う</span></span></a></li>
+    <li><a href="#c2"><span><span class="t">Instagramは「知る・好き・欲しい」を全部やる場所</span><span class="d">リール／フィード／ストーリーズ／ライブ／広告の役割</span></span></a></li>
+    <li><a href="#c3"><span><span class="t">お客様が“買う”までの8つのステージ</span><span class="d">発見からリピート・口コミループまでの動線設計</span></span></a></li>
+    <li><a href="#c4"><span><span class="t">値段は、下げるより“考える”</span><span class="d">安売りが奪うもの／利益率／今より上げていい理由</span></span></a></li>
+    <li><a href="#c5"><span><span class="t">続けた人が、勝つ</span><span class="d">行動目標の立て方／数字で「詰まり」を見つける</span></span></a></li>
+  </ol>
+</nav>
+
+<!-- ============ CHAPTER 1 ============ -->
+<section class="chapter" id="c1">
+  <div class="ch-head">
+    <span class="ch-no">CHAPTER 01</span>
+    <h2 class="mincho">マーケティングは、暗記じゃなく“体験”</h2>
+  </div>
+
+  <p class="lead-p">「マーケティング」と聞くと難しそう。でも大丈夫。あなたはもう20年も30年も、毎日マーケティングの“中”で生きてきました。ショッピングモールのお店も、つい買ってしまったあの商品も、全部マーケティングです。難しく見えるのは、<strong>まだ言葉にできていないだけ</strong>。知っていることを整理するだけで、ちゃんと分かります。</p>
+
+  <div class="quote">
+    <p class="mincho">「マーケティングは暗記科目ではなく、体験科目です。」</p>
+  </div>
+
+  <h3>売れるまでの「4ステップ」</h3>
+  <p>お客様が買うまでには、必ずこの順番を通ります。恋愛と同じだと思ってください。</p>
+  <div class="frame">
+    <div class="fh">お客様が動く4ステップ</div>
+    <div class="fb">
+      <div class="flow">
+        <div class="step"><div class="n">①</div><div class="k">知る</div><div class="s">存在に気づく<br>（出会う）</div></div>
+        <div class="step"><div class="n">②</div><div class="k">興味を持つ</div><div class="s">もっと知りたくなる</div></div>
+        <div class="step"><div class="n">③</div><div class="k">欲しくなる</div><div class="s">私に必要かも</div></div>
+        <div class="step"><div class="n">④</div><div class="k">買う</div><div class="s">今、行動する</div></div>
+      </div>
+    </div>
+  </div>
+
+  <p><b>①出会って、②興味を持たせて、③また会いたいと思わせて、④「今動かないと」と背中を押す。</b>恋愛でもモノを売るときでも、人が動く順番は同じなんです。</p>
+
+  <h3>各ステップで、やること</h3>
+  <p><strong>①知ってもらう</strong>は、まず<strong>数</strong>。質より量が先です。目に入る回数を増やすこと。1本が500再生でも、1週間続ければ3,000人に届きます。「再生数が少ないから」とやめないでください。</p>
+  <p><strong>②興味を持ってもらう</strong>は、<strong>全部を言わないこと</strong>。冒頭で気を引いて、お客様の悩みの言葉から話し始める。スペックを最初に全部話すと、恋愛と同じで冷めてしまいます。“聞かれてから答える”くらいがちょうどいい。</p>
+  <p><strong>③欲しいと思ってもらう</strong>は、<strong>使う瞬間を見せること</strong>。「これがあると、こんな時に使える」。ストーリーズは、洋服屋さんの店員さんとの会話だと思ってください。</p>
+  <p><strong>④今、買う理由をつくる</strong>。人は「今行動する理由」がなければ動きません。数量限定・期間限定・イベント商品が売れるのは、“今買う理由”が自然に生まれるからです。</p>
+
+  <div class="quote">
+    <p class="mincho">「人は、今行動する理由がなければ行動しない。<br>待ってるだけでは売れ残る。出会いから購入までを“演出”する。」</p>
+  </div>
+
+  <div class="work">
+    <div class="wh">🖊 今日のワーク</div>
+    <ul>
+      <li>最近あなたが「つい買ってしまったもの」を1つ思い出す。</li>
+      <li>それは①〜④のどこで心が動いた？　なぜ欲しくなった？　どこで金額に納得した？</li>
+      <li>「自分も常にお客様」——この目線で毎日を過ごすと、教科書が街中にあふれ出します。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ CHAPTER 2 ============ -->
+<section class="chapter" id="c2">
+  <div class="ch-head">
+    <span class="ch-no">CHAPTER 02</span>
+    <h2 class="mincho">Instagramは「知る・好き・欲しい」を全部やる場所</h2>
+  </div>
+
+  <p class="lead-p">Instagramのすごいところは、「知る → 好きになる → 欲しい」の流れを、アプリの中で全部完結できること。ただし、リールもフィードもストーリーズも<strong>役割がまったく違います</strong>。ここを混ぜてしまうと、頑張っても売上につながりません。</p>
+
+  <div class="frame">
+    <div class="fh">Instagram マーケティング動線</div>
+    <div class="fb">
+      <table>
+        <tr><th>ステップ</th><th>お客様の状態</th><th>担当ツール</th></tr>
+        <tr><td><b>知る</b></td><td>新しい人があなたを見つける</td><td>リール・広告</td></tr>
+        <tr><td><b>好きになる</b></td><td>フォローして日々の発信を見る</td><td>フィード投稿</td></tr>
+        <tr><td><b>欲しい</b></td><td>“今”を知って購入を決める</td><td>ストーリーズ</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>それぞれの“役割”を知る</h3>
+  <p><strong>リール＝看板・チラシ配り。</strong>役割は「知ってもらう」こと。1回見ただけでフォローする人はいません。2回目・3回目でやっとフォロー。だから商品説明はここでしなくてOK。とにかく<strong>出会いの数</strong>を増やす場所です。</p>
+  <p><strong>プロフィール＝思い出せる“顔”。</strong>名前とアイコンは分かりやすさが最優先。プロフィール文には「誰のための商品か」を書く。そして——<strong>書いた文言通りのアカウントに、自分がなれるか</strong>を先に考えること。</p>
+  <p><strong>フィード＝一覧の世界観でフォローを決めさせる。</strong>お客様は1枚ずつではなく、<strong>投稿一覧のバランス</strong>を見てフォローを決めます。2投稿おきに「思わずタップしたくなる写真」を置くと、滞在時間が伸びて発見欄に乗りやすくなります。</p>
+  <p><strong>ストーリーズ＝購入にいちばん近い場所。</strong>濃いフォロワーが見ています。全部読ませようとせず、「読みたくなる」見出しを最初に。限定情報や入荷予告を先出しして、背中を押す会話をする場所です。</p>
+  <p><strong>ライブ＝できただけで偉い。</strong>ハードルが高いのは当たり前（私だって緊張します）。笑顔でやり切れたら満点、商品を紹介できたら満点、コメントが来たら超満点。信頼が一気に積み上がる場所です。</p>
+  <p><strong>広告＝数字を追う場所。</strong>お金を使うぶん、フォロー単価やCPCは常に言える状態に。フォロー単価が分かれば、目標売上から必要な広告費を逆算できます。</p>
+
+  <div class="quote">
+    <p class="mincho">「全部を読んでもらいたい、ではなく、<br>お客様が“読みたくなる”伝え方をする。」</p>
+  </div>
+
+  <div class="work">
+    <div class="wh">🖊 今日のワーク</div>
+    <ul>
+      <li>あなたのアカウントを、リール＝集客／フィード＝ファン化／ストーリーズ＝販売 で分けて見直す。</li>
+      <li>「今の自分のフェーズ」で、いちばん力を入れるべきはどれ？（全部同時にやらなくていい）</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ CHAPTER 3 ============ -->
+<section class="chapter" id="c3">
+  <div class="ch-head">
+    <span class="ch-no">CHAPTER 03</span>
+    <h2 class="mincho">お客様が“買う”までの8つのステージ</h2>
+  </div>
+
+  <p class="lead-p">投稿を見てから購入までに、お客様は8つのステージを通ります。売れないときは、根性の問題ではありません。<strong>この8つのどこかで“止まっている”だけ</strong>。どこが詰まっているかを見つければ、直せます。</p>
+
+  <div class="frame">
+    <div class="fh">発見 → 購入 → 口コミ の8ステージ</div>
+    <div class="fb">
+      <div class="stages">
+        <div class="stage"><div class="num">1</div><div class="body"><b>投稿を発見</b><span>リール・ハッシュタグ・発見欄で最初の出会い。世界観が一瞬で伝わるサムネに。</span></div></div>
+        <div class="stage"><div class="num">2</div><div class="body"><b>プロフィールを確認</b><span>「信頼できそう」と思わせる。誰のための商品か＋ハイライト＋購入リンク。</span></div></div>
+        <div class="stage"><div class="num">3</div><div class="body"><b>フォロー・保存</b><span>世界観に共感してフォロー。統一感と「保存したくなる」投稿で忘れられない存在に。</span></div></div>
+        <div class="stage"><div class="num">4</div><div class="body"><b>ストーリーズで温める</b><span>すぐには買わない。制作過程やQ&Aを繰り返し見せて“信頼”を積む。</span></div></div>
+        <div class="stage"><div class="num">5</div><div class="body"><b>商品に興味を持つ</b><span>「欲しいかも」「いくら？」。使用シーン・レビュー・作った理由を語る。</span></div></div>
+        <div class="stage"><div class="num">6</div><div class="body"><b>リンクからショップへ</b><span>ハードルを下げる。ストーリーズのリンク＋キャプションに「プロフィールから」を必ず。</span></div></div>
+        <div class="stage"><div class="num">7</div><div class="body"><b>商品ページで検討</b><span>「買って間違いない」と確信させる。写真複数枚・説明・レビュー・FAQで不安を先回り。</span></div></div>
+        <div class="stage"><div class="num">8</div><div class="body"><b>購入 → 口コミ・リピート</b><span>梱包や同封メッセージで感動を。UGCをリポストすれば、また①の“発見”が生まれる。</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <p>そして購入したお客様の投稿が、新しい誰かの<strong>「①発見」</strong>に戻ります。このループが回り出すと、広告費をかけなくても売れ続けるアカウントが育ちます。</p>
+
+  <div class="quote">
+    <p class="mincho">「売れないなら、流れの“どこが止まっているか”を数字で見つける。」</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ CHAPTER 4 ============ -->
+<section class="chapter" id="c4">
+  <div class="ch-head">
+    <span class="ch-no">CHAPTER 04</span>
+    <h2 class="mincho">値段は、下げるより“考える”</h2>
+  </div>
+
+  <p class="lead-p">ハンドメイドでいちばん多い悩みが、値付け。「高いと思われそう」で、つい安くしてしまう。でも——安売りは、あなたの<strong>いちばん大切なもの</strong>を静かに奪っていきます。</p>
+
+  <h3>安売りが奪うのは「時間」</h3>
+  <p>安い価格で売り続けても、そこに使った<strong>あなたの時間は帰ってきません</strong>。時間は、絶対に取り戻せないもの。だから発想を変えてほしいんです。「時間をお金に換える」のではなく、<strong>「お金を払って、時間を買う」</strong>方向へ。これが、長く続けられる作家さんの考え方です。</p>
+
+  <div class="quote">
+    <p class="mincho">「怒ってくる人がいるうちは、まだ高くないという証拠。<br>30分で完売したことがある人——それ、まだ上げられます。」</p>
+  </div>
+
+  <h3>数字を、こわがらない</h3>
+  <p>ちなみに私の粗利は<strong>80〜85%</strong>。材料費の計算って本当にややこしいですよね。でも、原価・送料・手数料・かけた時間まで含めて「本当のコスト」を一度出してみると、今の値段が適正かどうかが見えてきます。まずは<strong>数字を知ること</strong>から。</p>
+
+  <div class="quote">
+    <p class="mincho">「唯一無二の作品を作ってるなら、値段は関係ない。<br>あなたのファンは、値段じゃなくて“あなた”を買っている。」</p>
+  </div>
+
+  <div class="work">
+    <div class="wh">🖊 今日のワーク</div>
+    <ul>
+      <li>いちばん人気の商品の「本当のコスト」を計算：材料費＋送料＋手数料＋制作時間。</li>
+      <li>それでも利益が薄いなら、値上げのサインかも。まずは主力1点だけ見直してみる。</li>
+    </ul>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ============ CHAPTER 5 ============ -->
+<section class="chapter" id="c5">
+  <div class="ch-head">
+    <span class="ch-no">CHAPTER 05</span>
+    <h2 class="mincho">続けた人が、勝つ</h2>
+  </div>
+
+  <p class="lead-p">最後は、いちばん地味で、いちばん大事な話。センスでも、運でもありません。<strong>正しい行動を、意図を持って続けた人</strong>から結果が出ます。</p>
+
+  <h3>「行動目標」の立て方</h3>
+  <p>「リールの質を上げる」——これは行動目標ではありません。ふわっとしていて、やったかどうか分からないから。行動目標は、<strong>確実に自分ができること</strong>を数字で決めること。</p>
+  <div class="frame">
+    <div class="fh">悪い目標 → 良い目標</div>
+    <div class="fb">
+      <table>
+        <tr><th>✕ ふわっと</th><th>◎ 行動目標</th></tr>
+        <tr><td>リールの質を上げる</td><td><b>週3回・1時間、リサーチの時間をとる</b></td></tr>
+        <tr><td>もっと発信をがんばる</td><td><b>毎週リールを2本、決まった曜日に出す</b></td></tr>
+      </table>
+    </div>
+  </div>
+  <p>やり方はシンプル。<strong>仮説を立てる → 意図を持って発信する → 結果（数字）を見て直す。</strong>この繰り返しです。売れないときは自分を責めるのではなく、8ステージのどこが止まっているかを数字で探す。それだけで、動き出します。</p>
+
+  <div class="quote">
+    <p class="mincho">「売上は、自己表現の結果ではない。<br>お客様理解の結果です。」</p>
+  </div>
+
+  <div class="work">
+    <div class="wh">🖊 今日のワーク</div>
+    <ul>
+      <li>今週の「行動目標」を1つだけ、数字で決める（例：週3回・1時間リサーチ）。</li>
+      <li>できたかどうかを、日曜に○×でチェック。質より“続いたか”を見る。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CLOSING / CTA ============ -->
+<section class="closing">
+  <div class="closing-inner">
+    <span class="eyebrow">おわりに ｜ 次の一歩</span>
+    <h2 class="mincho">「ハンドメイドだから売れる人」<br>ではなく。</h2>
+    <p>「ハンドメイドだから売れる人」になりたいわけじゃない。<strong style="color:#fff">マーケティングを学べば、あなたは何でも売れる人になれます。</strong>多くの人に買ってもらえるということは、それだけ多くの人を幸せにできているということ。自己満足のハンドメイドを卒業して、お客様のための作品づくりへ。</p>
+    <p class="final-credo">可愛いだけでは売れない。<br>努力だけでも売れない。<br>勝ち方を知った人から、結果が出る。</p>
+    <p>この教科書でお伝えしたのは、あくまで“考え方の地図”です。でも実際に売上を変えるのは、<strong style="color:#fff">この考え方を「具体的な発信」に落とし込めるかどうか</strong>。頭で分かっていても、いざ自分のアカウントとなると手が止まってしまう——それが普通です。</p>
+
+    <div class="rmc">
+      <div class="rmc-h">オンラインサロン REBEL MUSES CRAFT（RMC）では、ここまで落とし込みます</div>
+      <ul class="rmc-list">
+        <li>手が止まらない<b>リールの作り方</b>（フック・構成・テロップの型）</li>
+        <li>フォローされる<b>フィード一覧の組み方</b>と投稿の“型”</li>
+        <li>そのまま売れる<b>プロフィール文・ストーリーズの回し方</b></li>
+        <li>あなたの商品に合わせた<b>値付け・数字の見方</b>と、詰まりの直し方</li>
+      </ul>
+      <p class="rmc-note">「知る」で終わらせず、あなたのアカウントに合わせて“具体的なやり方”まで一緒に落とし込む。それがRMCの授業です。</p>
+    </div>
+
+    <p>まずはこの入門編を、何度も読み返してみてください。そして「自分のアカウントで具体的にどうやるの？」と思ったら、その先はRMCで一緒に。感想やご質問は、いつでもDMで待っています。</p>
+    <div>
+      <a class="cta" href="#">▶ RMCで“具体的な発信方法”まで学ぶ</a>
+      <a class="cta ghost" href="#">Instagram でDMする</a>
+    </div>
+  </div>
+</section>
+
+<div class="foot">
+  インスタ×ハンドメイド マーケティングの教科書（入門編）　©　山口 花（はな）／ Bright Up・REBEL MUSES CRAFT<br>
+  ※本テキストは入門用の教材です。無断転載・再配布はご遠慮ください。
+</div>
+
+</body>
+</html>
